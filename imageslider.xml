@@ -1,0 +1,455 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="plugin" group="content" method="upgrade">
+    <name>Content - Image Slider</name>
+    <author>Bionic Laboratories BLG GmbH</author>
+    <creationDate>2025-06</creationDate>
+    <copyright>(C) 2025 Bionic Laboratories BLG GmbH</copyright>
+    <license>GNU General Public License version 2 or later</license>
+    <authorEmail>info@bionic-world.net</authorEmail>
+    <authorUrl>https://bionic-world.net</authorUrl>
+    <version>2.2.0</version>
+    <description>Bionic Image Slider mit 5 unabhängigen Slider-Sets für verschiedene Menüpunkte. Verwende {imageslider} im Artikel oder wähle automatische Positionierung.</description>
+    <namespace path="src">Bionic\Plugin\Content\ImageSlider</namespace>
+    <files>
+        <folder plugin="imageslider">services</folder>
+        <folder>src</folder>
+    </files>
+    <config>
+        <fields name="params" addfieldprefix="Bionic\Plugin\Content\ImageSlider\Field">
+        
+            <!-- GRUNDEINSTELLUNGEN -->
+            <fieldset name="basic" label="Grundeinstellungen">
+                <field
+                    name="default_position"
+                    type="list"
+                    label="Standard Position"
+                    default="placeholder">
+                    <option value="top-left">Oben Links</option>
+                    <option value="top-center">Oben Mitte</option>
+                    <option value="top-right">Oben Rechts</option>
+                    <option value="bottom-left">Unten Links</option>
+                    <option value="bottom-center">Unten Mitte</option>
+                    <option value="bottom-right">Unten Rechts</option>
+                    <option value="placeholder">Nur an Platzhalter {imageslider}</option>
+                </field>
+
+                <field name="default_width" type="list" label="Standard Breite" default="100">
+                    <option value="10">10%</option>
+                    <option value="20">20%</option>
+                    <option value="25">25%</option>
+                    <option value="30">30%</option>
+                    <option value="40">40%</option>
+                    <option value="50">50%</option>
+                    <option value="60">60%</option>
+                    <option value="70">70%</option>
+                    <option value="80">80%</option>
+                    <option value="90">90%</option>
+                    <option value="100">100%</option>
+                </field>
+
+                <field name="default_height" type="text" label="Standard Höhe (px)" default="400px" />
+                <field name="default_interval" type="number" label="Wechselzeit (ms)" default="5000" min="1000" max="30000" />
+                <field name="default_transition" type="number" label="Übergang (ms)" default="500" min="100" max="2000" />
+
+                <field name="show_navigation" type="radio" label="Navigation anzeigen" default="1" class="btn-group">
+                    <option value="1">Ja</option>
+                    <option value="0">Nein</option>
+                </field>
+
+                <field name="show_dots" type="radio" label="Punkte anzeigen" default="1" class="btn-group">
+                    <option value="1">Ja</option>
+                    <option value="0">Nein</option>
+                </field>
+
+                <field name="autoplay" type="radio" label="Autoplay" default="1" class="btn-group">
+                    <option value="1">Ja</option>
+                    <option value="0">Nein</option>
+                </field>
+
+                <field name="pause_on_hover" type="radio" label="Pause bei Hover" default="1" class="btn-group">
+                    <option value="1">Ja</option>
+                    <option value="0">Nein</option>
+                </field>
+
+                <field name="show_title" type="radio" label="Bildtext anzeigen" default="1" class="btn-group">
+                    <option value="1">Ja</option>
+                    <option value="0">Nein</option>
+                </field>
+
+                <field name="title_position" type="list" label="Bildtext Position" default="bottom-left" showon="show_title:1">
+                    <option value="top-left">Oben Links</option>
+                    <option value="top-center">Oben Mitte</option>
+                    <option value="top-right">Oben Rechts</option>
+                    <option value="bottom-left">Unten Links</option>
+                    <option value="bottom-center">Unten Mitte</option>
+                    <option value="bottom-right">Unten Rechts</option>
+                </field>
+            </fieldset>
+
+            <!-- SET 1 -->
+            <fieldset name="set1" label="Slider Set 1">
+                <field name="set1_enabled" type="radio" label="Set 1 aktiviert" default="1" class="btn-group btn-group-yesno">
+                    <option value="1">Ja</option>
+                    <option value="0">Nein</option>
+                </field>
+
+                <field name="set1_name" type="text" label="Name (intern)" description="z.B. Homepage Slider" showon="set1_enabled:1" />
+
+                <field name="set1_override" type="radio" label="Eigene Einstellungen" default="0" class="btn-group" showon="set1_enabled:1">
+                    <option value="1">Ja</option>
+                    <option value="0">Nein</option>
+                </field>
+
+                <field name="set1_position" type="list" label="Position" default="placeholder" showon="set1_enabled:1[AND]set1_override:1">
+                    <option value="top-left">Oben Links</option>
+                    <option value="top-center">Oben Mitte</option>
+                    <option value="top-right">Oben Rechts</option>
+                    <option value="bottom-left">Unten Links</option>
+                    <option value="bottom-center">Unten Mitte</option>
+                    <option value="bottom-right">Unten Rechts</option>
+                    <option value="placeholder">Nur an Platzhalter</option>
+                </field>
+
+                <field name="set1_width" type="list" label="Breite" default="100" showon="set1_enabled:1[AND]set1_override:1">
+                    <option value="10">10%</option>
+                    <option value="20">20%</option>
+                    <option value="25">25%</option>
+                    <option value="30">30%</option>
+                    <option value="40">40%</option>
+                    <option value="50">50%</option>
+                    <option value="60">60%</option>
+                    <option value="70">70%</option>
+                    <option value="80">80%</option>
+                    <option value="90">90%</option>
+                    <option value="100">100%</option>
+                </field>
+
+                <field name="set1_height" type="text" label="Höhe (px)" default="400px" showon="set1_enabled:1[AND]set1_override:1" />
+                <field name="set1_interval" type="number" label="Wechselzeit (ms)" default="5000" showon="set1_enabled:1[AND]set1_override:1" />
+
+                <field name="set1_image1" type="media" label="Bild 1" showon="set1_enabled:1" />
+                <field name="set1_image1_link" type="url" label="Bild 1 Link" showon="set1_enabled:1" />
+                <field name="set1_image1_alt" type="text" label="Bild 1 Alt" showon="set1_enabled:1" />
+                <field name="set1_image1_title" type="text" label="Bild 1 Text" showon="set1_enabled:1" />
+
+                <field name="set1_image2" type="media" label="Bild 2" showon="set1_enabled:1" />
+                <field name="set1_image2_link" type="url" label="Bild 2 Link" showon="set1_enabled:1" />
+                <field name="set1_image2_alt" type="text" label="Bild 2 Alt" showon="set1_enabled:1" />
+                <field name="set1_image2_title" type="text" label="Bild 2 Text" showon="set1_enabled:1" />
+
+                <field name="set1_image3" type="media" label="Bild 3" showon="set1_enabled:1" />
+                <field name="set1_image3_link" type="url" label="Bild 3 Link" showon="set1_enabled:1" />
+                <field name="set1_image3_alt" type="text" label="Bild 3 Alt" showon="set1_enabled:1" />
+                <field name="set1_image3_title" type="text" label="Bild 3 Text" showon="set1_enabled:1" />
+
+                <field name="set1_image4" type="media" label="Bild 4" showon="set1_enabled:1" />
+                <field name="set1_image4_link" type="url" label="Bild 4 Link" showon="set1_enabled:1" />
+                <field name="set1_image4_alt" type="text" label="Bild 4 Alt" showon="set1_enabled:1" />
+                <field name="set1_image4_title" type="text" label="Bild 4 Text" showon="set1_enabled:1" />
+
+                <field name="set1_image5" type="media" label="Bild 5" showon="set1_enabled:1" />
+                <field name="set1_image5_link" type="url" label="Bild 5 Link" showon="set1_enabled:1" />
+                <field name="set1_image5_alt" type="text" label="Bild 5 Alt" showon="set1_enabled:1" />
+                <field name="set1_image5_title" type="text" label="Bild 5 Text" showon="set1_enabled:1" />
+
+                <field name="set1_menus" type="menucheckboxes" label="Menüzuweisung (leer = überall)" filter="array" showon="set1_enabled:1" />
+            </fieldset>
+
+            <!-- SET 2 -->
+            <fieldset name="set2" label="Slider Set 2">
+                <field name="set2_enabled" type="radio" label="Set 2 aktiviert" default="0" class="btn-group btn-group-yesno">
+                    <option value="1">Ja</option>
+                    <option value="0">Nein</option>
+                </field>
+
+                <field name="set2_name" type="text" label="Name (intern)" showon="set2_enabled:1" />
+
+                <field name="set2_override" type="radio" label="Eigene Einstellungen" default="0" class="btn-group" showon="set2_enabled:1">
+                    <option value="1">Ja</option>
+                    <option value="0">Nein</option>
+                </field>
+
+                <field name="set2_position" type="list" label="Position" default="placeholder" showon="set2_enabled:1[AND]set2_override:1">
+                    <option value="top-left">Oben Links</option>
+                    <option value="top-center">Oben Mitte</option>
+                    <option value="top-right">Oben Rechts</option>
+                    <option value="bottom-left">Unten Links</option>
+                    <option value="bottom-center">Unten Mitte</option>
+                    <option value="bottom-right">Unten Rechts</option>
+                    <option value="placeholder">Nur an Platzhalter</option>
+                </field>
+
+                <field name="set2_width" type="list" label="Breite" default="100" showon="set2_enabled:1[AND]set2_override:1">
+                    <option value="10">10%</option>
+                    <option value="20">20%</option>
+                    <option value="25">25%</option>
+                    <option value="30">30%</option>
+                    <option value="40">40%</option>
+                    <option value="50">50%</option>
+                    <option value="60">60%</option>
+                    <option value="70">70%</option>
+                    <option value="80">80%</option>
+                    <option value="90">90%</option>
+                    <option value="100">100%</option>
+                </field>
+
+                <field name="set2_height" type="text" label="Höhe (px)" default="400px" showon="set2_enabled:1[AND]set2_override:1" />
+                <field name="set2_interval" type="number" label="Wechselzeit (ms)" default="5000" showon="set2_enabled:1[AND]set2_override:1" />
+
+                <field name="set2_image1" type="media" label="Bild 1" showon="set2_enabled:1" />
+                <field name="set2_image1_link" type="url" label="Bild 1 Link" showon="set2_enabled:1" />
+                <field name="set2_image1_alt" type="text" label="Bild 1 Alt" showon="set2_enabled:1" />
+                <field name="set2_image1_title" type="text" label="Bild 1 Text" showon="set2_enabled:1" />
+
+                <field name="set2_image2" type="media" label="Bild 2" showon="set2_enabled:1" />
+                <field name="set2_image2_link" type="url" label="Bild 2 Link" showon="set2_enabled:1" />
+                <field name="set2_image2_alt" type="text" label="Bild 2 Alt" showon="set2_enabled:1" />
+                <field name="set2_image2_title" type="text" label="Bild 2 Text" showon="set2_enabled:1" />
+
+                <field name="set2_image3" type="media" label="Bild 3" showon="set2_enabled:1" />
+                <field name="set2_image3_link" type="url" label="Bild 3 Link" showon="set2_enabled:1" />
+                <field name="set2_image3_alt" type="text" label="Bild 3 Alt" showon="set2_enabled:1" />
+                <field name="set2_image3_title" type="text" label="Bild 3 Text" showon="set2_enabled:1" />
+
+                <field name="set2_image4" type="media" label="Bild 4" showon="set2_enabled:1" />
+                <field name="set2_image4_link" type="url" label="Bild 4 Link" showon="set2_enabled:1" />
+                <field name="set2_image4_alt" type="text" label="Bild 4 Alt" showon="set2_enabled:1" />
+                <field name="set2_image4_title" type="text" label="Bild 4 Text" showon="set2_enabled:1" />
+
+                <field name="set2_image5" type="media" label="Bild 5" showon="set2_enabled:1" />
+                <field name="set2_image5_link" type="url" label="Bild 5 Link" showon="set2_enabled:1" />
+                <field name="set2_image5_alt" type="text" label="Bild 5 Alt" showon="set2_enabled:1" />
+                <field name="set2_image5_title" type="text" label="Bild 5 Text" showon="set2_enabled:1" />
+
+                <field name="set2_menus" type="menucheckboxes" label="Menüzuweisung (leer = überall)" filter="array" showon="set2_enabled:1" />
+            </fieldset>
+
+            <!-- SET 3 -->
+            <fieldset name="set3" label="Slider Set 3">
+                <field name="set3_enabled" type="radio" label="Set 3 aktiviert" default="0" class="btn-group btn-group-yesno">
+                    <option value="1">Ja</option>
+                    <option value="0">Nein</option>
+                </field>
+
+                <field name="set3_name" type="text" label="Name (intern)" showon="set3_enabled:1" />
+
+                <field name="set3_override" type="radio" label="Eigene Einstellungen" default="0" class="btn-group" showon="set3_enabled:1">
+                    <option value="1">Ja</option>
+                    <option value="0">Nein</option>
+                </field>
+
+                <field name="set3_position" type="list" label="Position" default="placeholder" showon="set3_enabled:1[AND]set3_override:1">
+                    <option value="top-left">Oben Links</option>
+                    <option value="top-center">Oben Mitte</option>
+                    <option value="top-right">Oben Rechts</option>
+                    <option value="bottom-left">Unten Links</option>
+                    <option value="bottom-center">Unten Mitte</option>
+                    <option value="bottom-right">Unten Rechts</option>
+                    <option value="placeholder">Nur an Platzhalter</option>
+                </field>
+
+                <field name="set3_width" type="list" label="Breite" default="100" showon="set3_enabled:1[AND]set3_override:1">
+                    <option value="10">10%</option>
+                    <option value="20">20%</option>
+                    <option value="25">25%</option>
+                    <option value="30">30%</option>
+                    <option value="40">40%</option>
+                    <option value="50">50%</option>
+                    <option value="60">60%</option>
+                    <option value="70">70%</option>
+                    <option value="80">80%</option>
+                    <option value="90">90%</option>
+                    <option value="100">100%</option>
+                </field>
+
+                <field name="set3_height" type="text" label="Höhe (px)" default="400px" showon="set3_enabled:1[AND]set3_override:1" />
+                <field name="set3_interval" type="number" label="Wechselzeit (ms)" default="5000" showon="set3_enabled:1[AND]set3_override:1" />
+
+                <field name="set3_image1" type="media" label="Bild 1" showon="set3_enabled:1" />
+                <field name="set3_image1_link" type="url" label="Bild 1 Link" showon="set3_enabled:1" />
+                <field name="set3_image1_alt" type="text" label="Bild 1 Alt" showon="set3_enabled:1" />
+                <field name="set3_image1_title" type="text" label="Bild 1 Text" showon="set3_enabled:1" />
+
+                <field name="set3_image2" type="media" label="Bild 2" showon="set3_enabled:1" />
+                <field name="set3_image2_link" type="url" label="Bild 2 Link" showon="set3_enabled:1" />
+                <field name="set3_image2_alt" type="text" label="Bild 2 Alt" showon="set3_enabled:1" />
+                <field name="set3_image2_title" type="text" label="Bild 2 Text" showon="set3_enabled:1" />
+
+                <field name="set3_image3" type="media" label="Bild 3" showon="set3_enabled:1" />
+                <field name="set3_image3_link" type="url" label="Bild 3 Link" showon="set3_enabled:1" />
+                <field name="set3_image3_alt" type="text" label="Bild 3 Alt" showon="set3_enabled:1" />
+                <field name="set3_image3_title" type="text" label="Bild 3 Text" showon="set3_enabled:1" />
+
+                <field name="set3_image4" type="media" label="Bild 4" showon="set3_enabled:1" />
+                <field name="set3_image4_link" type="url" label="Bild 4 Link" showon="set3_enabled:1" />
+                <field name="set3_image4_alt" type="text" label="Bild 4 Alt" showon="set3_enabled:1" />
+                <field name="set3_image4_title" type="text" label="Bild 4 Text" showon="set3_enabled:1" />
+
+                <field name="set3_image5" type="media" label="Bild 5" showon="set3_enabled:1" />
+                <field name="set3_image5_link" type="url" label="Bild 5 Link" showon="set3_enabled:1" />
+                <field name="set3_image5_alt" type="text" label="Bild 5 Alt" showon="set3_enabled:1" />
+                <field name="set3_image5_title" type="text" label="Bild 5 Text" showon="set3_enabled:1" />
+
+                <field name="set3_menus" type="menucheckboxes" label="Menüzuweisung (leer = überall)" filter="array" showon="set3_enabled:1" />
+            </fieldset>
+
+            <!-- SET 4 -->
+            <fieldset name="set4" label="Slider Set 4">
+                <field name="set4_enabled" type="radio" label="Set 4 aktiviert" default="0" class="btn-group btn-group-yesno">
+                    <option value="1">Ja</option>
+                    <option value="0">Nein</option>
+                </field>
+
+                <field name="set4_name" type="text" label="Name (intern)" showon="set4_enabled:1" />
+
+                <field name="set4_override" type="radio" label="Eigene Einstellungen" default="0" class="btn-group" showon="set4_enabled:1">
+                    <option value="1">Ja</option>
+                    <option value="0">Nein</option>
+                </field>
+
+                <field name="set4_position" type="list" label="Position" default="placeholder" showon="set4_enabled:1[AND]set4_override:1">
+                    <option value="top-left">Oben Links</option>
+                    <option value="top-center">Oben Mitte</option>
+                    <option value="top-right">Oben Rechts</option>
+                    <option value="bottom-left">Unten Links</option>
+                    <option value="bottom-center">Unten Mitte</option>
+                    <option value="bottom-right">Unten Rechts</option>
+                    <option value="placeholder">Nur an Platzhalter</option>
+                </field>
+
+                <field name="set4_width" type="list" label="Breite" default="100" showon="set4_enabled:1[AND]set4_override:1">
+                    <option value="10">10%</option>
+                    <option value="20">20%</option>
+                    <option value="25">25%</option>
+                    <option value="30">30%</option>
+                    <option value="40">40%</option>
+                    <option value="50">50%</option>
+                    <option value="60">60%</option>
+                    <option value="70">70%</option>
+                    <option value="80">80%</option>
+                    <option value="90">90%</option>
+                    <option value="100">100%</option>
+                </field>
+
+                <field name="set4_height" type="text" label="Höhe (px)" default="400px" showon="set4_enabled:1[AND]set4_override:1" />
+                <field name="set4_interval" type="number" label="Wechselzeit (ms)" default="5000" showon="set4_enabled:1[AND]set4_override:1" />
+
+                <field name="set4_image1" type="media" label="Bild 1" showon="set4_enabled:1" />
+                <field name="set4_image1_link" type="url" label="Bild 1 Link" showon="set4_enabled:1" />
+                <field name="set4_image1_alt" type="text" label="Bild 1 Alt" showon="set4_enabled:1" />
+                <field name="set4_image1_title" type="text" label="Bild 1 Text" showon="set4_enabled:1" />
+
+                <field name="set4_image2" type="media" label="Bild 2" showon="set4_enabled:1" />
+                <field name="set4_image2_link" type="url" label="Bild 2 Link" showon="set4_enabled:1" />
+                <field name="set4_image2_alt" type="text" label="Bild 2 Alt" showon="set4_enabled:1" />
+                <field name="set4_image2_title" type="text" label="Bild 2 Text" showon="set4_enabled:1" />
+
+                <field name="set4_image3" type="media" label="Bild 3" showon="set4_enabled:1" />
+                <field name="set4_image3_link" type="url" label="Bild 3 Link" showon="set4_enabled:1" />
+                <field name="set4_image3_alt" type="text" label="Bild 3 Alt" showon="set4_enabled:1" />
+                <field name="set4_image3_title" type="text" label="Bild 3 Text" showon="set4_enabled:1" />
+
+                <field name="set4_image4" type="media" label="Bild 4" showon="set4_enabled:1" />
+                <field name="set4_image4_link" type="url" label="Bild 4 Link" showon="set4_enabled:1" />
+                <field name="set4_image4_alt" type="text" label="Bild 4 Alt" showon="set4_enabled:1" />
+                <field name="set4_image4_title" type="text" label="Bild 4 Text" showon="set4_enabled:1" />
+
+                <field name="set4_image5" type="media" label="Bild 5" showon="set4_enabled:1" />
+                <field name="set4_image5_link" type="url" label="Bild 5 Link" showon="set4_enabled:1" />
+                <field name="set4_image5_alt" type="text" label="Bild 5 Alt" showon="set4_enabled:1" />
+                <field name="set4_image5_title" type="text" label="Bild 5 Text" showon="set4_enabled:1" />
+
+                <field name="set4_menus" type="menucheckboxes" label="Menüzuweisung (leer = überall)" filter="array" showon="set4_enabled:1" />
+            </fieldset>
+
+            <!-- SET 5 -->
+            <fieldset name="set5" label="Slider Set 5">
+                <field name="set5_enabled" type="radio" label="Set 5 aktiviert" default="0" class="btn-group btn-group-yesno">
+                    <option value="1">Ja</option>
+                    <option value="0">Nein</option>
+                </field>
+
+                <field name="set5_name" type="text" label="Name (intern)" showon="set5_enabled:1" />
+
+                <field name="set5_override" type="radio" label="Eigene Einstellungen" default="0" class="btn-group" showon="set5_enabled:1">
+                    <option value="1">Ja</option>
+                    <option value="0">Nein</option>
+                </field>
+
+                <field name="set5_position" type="list" label="Position" default="placeholder" showon="set5_enabled:1[AND]set5_override:1">
+                    <option value="top-left">Oben Links</option>
+                    <option value="top-center">Oben Mitte</option>
+                    <option value="top-right">Oben Rechts</option>
+                    <option value="bottom-left">Unten Links</option>
+                    <option value="bottom-center">Unten Mitte</option>
+                    <option value="bottom-right">Unten Rechts</option>
+                    <option value="placeholder">Nur an Platzhalter</option>
+                </field>
+
+                <field name="set5_width" type="list" label="Breite" default="100" showon="set5_enabled:1[AND]set5_override:1">
+                    <option value="10">10%</option>
+                    <option value="20">20%</option>
+                    <option value="25">25%</option>
+                    <option value="30">30%</option>
+                    <option value="40">40%</option>
+                    <option value="50">50%</option>
+                    <option value="60">60%</option>
+                    <option value="70">70%</option>
+                    <option value="80">80%</option>
+                    <option value="90">90%</option>
+                    <option value="100">100%</option>
+                </field>
+
+                <field name="set5_height" type="text" label="Höhe (px)" default="400px" showon="set5_enabled:1[AND]set5_override:1" />
+                <field name="set5_interval" type="number" label="Wechselzeit (ms)" default="5000" showon="set5_enabled:1[AND]set5_override:1" />
+
+                <field name="set5_image1" type="media" label="Bild 1" showon="set5_enabled:1" />
+                <field name="set5_image1_link" type="url" label="Bild 1 Link" showon="set5_enabled:1" />
+                <field name="set5_image1_alt" type="text" label="Bild 1 Alt" showon="set5_enabled:1" />
+                <field name="set5_image1_title" type="text" label="Bild 1 Text" showon="set5_enabled:1" />
+
+                <field name="set5_image2" type="media" label="Bild 2" showon="set5_enabled:1" />
+                <field name="set5_image2_link" type="url" label="Bild 2 Link" showon="set5_enabled:1" />
+                <field name="set5_image2_alt" type="text" label="Bild 2 Alt" showon="set5_enabled:1" />
+                <field name="set5_image2_title" type="text" label="Bild 2 Text" showon="set5_enabled:1" />
+
+                <field name="set5_image3" type="media" label="Bild 3" showon="set5_enabled:1" />
+                <field name="set5_image3_link" type="url" label="Bild 3 Link" showon="set5_enabled:1" />
+                <field name="set5_image3_alt" type="text" label="Bild 3 Alt" showon="set5_enabled:1" />
+                <field name="set5_image3_title" type="text" label="Bild 3 Text" showon="set5_enabled:1" />
+
+                <field name="set5_image4" type="media" label="Bild 4" showon="set5_enabled:1" />
+                <field name="set5_image4_link" type="url" label="Bild 4 Link" showon="set5_enabled:1" />
+                <field name="set5_image4_alt" type="text" label="Bild 4 Alt" showon="set5_enabled:1" />
+                <field name="set5_image4_title" type="text" label="Bild 4 Text" showon="set5_enabled:1" />
+
+                <field name="set5_image5" type="media" label="Bild 5" showon="set5_enabled:1" />
+                <field name="set5_image5_link" type="url" label="Bild 5 Link" showon="set5_enabled:1" />
+                <field name="set5_image5_alt" type="text" label="Bild 5 Alt" showon="set5_enabled:1" />
+                <field name="set5_image5_title" type="text" label="Bild 5 Text" showon="set5_enabled:1" />
+
+                <field name="set5_menus" type="menucheckboxes" label="Menüzuweisung (leer = überall)" filter="array" showon="set5_enabled:1" />
+            </fieldset>
+
+            <!-- STYLING -->
+            <fieldset name="styling" label="Styling">
+                <field name="border_radius" type="text" label="Eckenradius" default="0px" />
+                <field name="nav_color" type="color" label="Nav Farbe" default="#ffffff" />
+                <field name="nav_bg_color" type="color" label="Nav Hintergrund" default="#000000" />
+                <field name="dot_color" type="color" label="Punkte inaktiv" default="#cccccc" />
+                <field name="dot_active_color" type="color" label="Punkte aktiv" default="#0066cc" />
+                <field name="title_color" type="color" label="Bildtext Farbe" default="#ffffff" />
+                <field name="title_bg_color" type="color" label="Bildtext Hintergrund" default="#000000" />
+                <field name="title_bg_opacity" type="list" label="Bildtext Transparenz" default="70">
+                    <option value="0">Kein Hintergrund</option>
+                    <option value="30">30%</option>
+                    <option value="50">50%</option>
+                    <option value="70">70%</option>
+                    <option value="90">90%</option>
+                    <option value="100">100%</option>
+                </field>
+            </fieldset>
+
+        </fields>
+    </config>
+</extension>
